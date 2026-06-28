@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏆 Login - Arisan Piala Dunia 2026</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-box">
+            <span class="trophy-icon">🏆</span>
+            <h1>WELCOME <br>WORLD CUP 2026</h1>
+            <p class="subtitle">⚽ Arisan Piala Dunia 2026 ⚽</p>
+            <div class="host-badge">
+                <span><span class="flag-icon">🇺🇸</span> USA</span>
+                <span><span class="flag-icon">🇲🇽</span> Mexico</span>
+                <span><span class="flag-icon">🇨🇦</span> Canada</span>
+            </div>
+            <form action="/login" method="POST">
+                <input type="text" name="nama" placeholder="Ketik nama kamu..." required autofocus>
+                <button type="submit">Login</button>
+            </form>
+            <% if (error) { %>
+                <p class="error"><%= error %></p>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

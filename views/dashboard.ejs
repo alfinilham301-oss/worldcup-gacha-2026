@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 Dashboard - Arisan Piala Dunia 2026</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="dashboard-box">
+            <h1>📊 Dashboard Admin</h1>
+            <p class="subtitle">Halo, <strong><%= user %></strong>!</p>
+
+            <div class="summary">
+                <span>✅ Sudah Gacha: <strong id="sudahGacha">0</strong>/16</span>
+                <span>⏳ Belum Gacha: <strong id="belumGacha">0</strong>/16</span>
+            </div>
+
+            <div id="daftarPeserta" class="daftar-peserta">
+                <% let sudah = 0, belum = 0; %>
+                <% daftar.forEach(p => { %>
+                    <% if (p.data) sudah++; else belum++; %>
+                    <div class="item-peserta">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+                            <span class="nama"><%= p.nama %></span>
+                            <span class="badge <%= p.sudahGacha ? 'sudah' : 'belum' %>">
+                                <%= p.sudahGacha ? '✅ Sudah' : '⏳ Belum' %>
+                            </span>
+                        </div>
+                        <% if (p.data) { %>
+                            <div class="detail-negara">
+                                <img src="https://flagcdn.com/w40/<%= p.data.unggulan.code %>.png" style="width:20px; vertical-align:middle; border-radius:3px;"> <%= p.data.unggulan.name %>
+                                (<%= p.data.statusUnggulan === 'alive' ? '🟢' : '🔴' %>) |
+                                <img src="https://flagcdn.com/w40/<%= p.data.underdog.code %>.png" style="width:20px; vertical-align:middle; border-radius:3px;"> <%= p.data.underdog.name %>
+                                (<%= p.data.statusUnderdog === 'alive' ? '🟢' : '🔴' %>)
+                            </div>
+                            <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:5px;">
+                                <button class="btn-eliminasi" data-nama="<%= p.nama %>" data-tipe="unggulan"
+                                    <%= p.data.statusUnggulan === 'eliminasi' ? 'disabled' : '' %>>
+                                    ❌ Eliminasi
+                                </button>
+                                <button class="btn-eliminasi" data-nama="<%= p.nama %>" data-tipe="underdog"
+                                    <%= p.data.statusUnderdog === 'eliminasi' ? 'disabled' : '' %>>
+                                    ❌ Eliminasi
+                                </button>
+                            </div>
+                        <% } %>
+                    </div>
+                <% }) %>
+            </div>
+
+            <a href="/gacha" class="btn-kembali">⬅ Kembali ke Gacha</a>
+            <button onclick="resetAll()" class="btn-reset">🔄 Reset Semua Data</button>
+        </div>
+    </div>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>

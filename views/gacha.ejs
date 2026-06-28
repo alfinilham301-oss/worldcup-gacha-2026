@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚽ Gacha - Arisan Piala Dunia 2026</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="gacha-box">
+            <h1>⚽ Dapatkan Timmu!</h1>
+            <p class="sapaan">Halo, <strong><%= user %></strong>!</p>
+
+            <button id="btnGacha" class="btn-gacha">
+                <span class="btn-icon">🎲</span>
+                <span class="btn-text">GACHA!</span>
+            </button>
+
+            <div id="areaHasilGacha" class="hasil-gacha">
+                <!-- Kartu hasil gacha -->
+                <% if (dataUser) { %>
+                    <div class="kartu-negara">
+                        <span class="label">⭐ UNGGULAN</span>
+                        <img src="https://flagcdn.com/w320/<%= dataUser.unggulan.code %>.png" alt="<%= dataUser.unggulan.name %>" class="bendera">
+                        <h3><%= dataUser.unggulan.name %></h3>
+                        <span class="bracket-info">Bracket <%= dataUser.unggulan.bracket %></span>
+                        <span class="status <%= dataUser.statusUnggulan %>">
+                            <%= dataUser.statusUnggulan === 'alive' ? '🟢 Alive' : '🔴 Eliminasi' %>
+                        </span>
+                    </div>
+                    <div class="kartu-negara">
+                        <span class="label">🐶 UNDERDOG</span>
+                        <img src="https://flagcdn.com/w320/<%= dataUser.underdog.code %>.png" alt="<%= dataUser.underdog.name %>" class="bendera">
+                        <h3><%= dataUser.underdog.name %></h3>
+                        <span class="bracket-info">Bracket <%= dataUser.underdog.bracket %></span>
+                        <span class="status <%= dataUser.statusUnderdog %>">
+                            <%= dataUser.statusUnderdog === 'alive' ? '🟢 Alive' : '🔴 Eliminasi' %>
+                        </span>
+                    </div>
+                <% } else { %>
+                    <p style="opacity:0.6; grid-column: 1/-1; text-align:center; padding:40px 0; font-size:1.1rem;">
+                        ⚡ Klik tombol GACHA untuk mendapatkan timmu!
+                    </p>
+                <% } %>
+
+                <!-- ===== BRACKET MENGERUCUT KE TENGAH ===== -->
+                <div class="bracket-merucut">
+                    <div class="bracket-title">🏆 BRACKET PIALA DUNIA 2026</div>
+
+                    <% if (bracket && bracket.rounds && bracket.rounds['16']) { %>
+                        <div class="bracket-grid">
+                            <!-- ===== KOLOM 1: 32 BESAR (KIRI) ===== -->
+                            <div class="col col-32-left">
+                                <div class="col-label">32 BESAR<br><small>⬅ KIRI</small></div>
+                                <div class="matches">
+                                    <% for (let i = 0; i < 8; i++) { %>
+                                        <div class="match">
+                                            <div class="team">
+                                                <span class="flag"><%= getFlag(bracket.rounds['16'][i].team1) %></span>
+                                                <%= bracket.rounds['16'][i].team1 %>
+                                                <span class="status-icon"><%= getStatusIcon(bracket.rounds['16'][i].team1) %></span>
+                                            </div>
+                                            <div class="team">
+                                                <span class="flag"><%= getFlag(bracket.rounds['16'][i].team2) %></span>
+                                                <%= bracket.rounds['16'][i].team2 %>
+                                                <span class="status-icon"><%= getStatusIcon(bracket.rounds['16'][i].team2) %></span>
+                                            </div>
+                                        </div>
+                                    <% } %>
+                                </div>
+                            </div>
+
+                            <!-- ===== KOLOM 2: 16 BESAR (KIRI) ===== -->
+                            <div class="col col-16-left">
+                                <div class="col-label">16 BESAR</div>
+                                <div class="matches">
+                                    <% for (let i = 0; i < 4; i++) { %>
+                                        <div class="match">
+                                            <div class="team <%= bracket.rounds['8'][i].winner === bracket.rounds['8'][i].team1 ? 'winner' : '' %>">
+                                                <span class="flag"><%= getFlag(bracket.rounds['8'][i].team1) %></span>
+                                                <%= bracket.rounds['8'][i].team1 || '-' %>
+                                                <% if (bracket.rounds['8'][i].team1) { %>
+                                                    <span class="status-icon"><%= getStatusIcon(bracket.rounds['8'][i].team1) %></span>
+                                                <% } %>
+                                            </div>
+                                            <div class="team <%= bracket.rounds['8'][i].winner === bracket.rounds['8'][i].team2 ? 'winner' : '' %>">
+                                                <span class="flag"><%= getFlag(bracket.rounds['8'][i].team2) %></span>
+                                                <%= bracket.rounds['8'][i].team2 || '-' %>
+                                                <% if (bracket.rounds['8'][i].team2) { %>
+                                                    <span class="status-icon"><%= getStatusIcon(bracket.rounds['8'][i].team2) %></span>
+                                                <% } %>
+                                            </div>
+                                        </div>
+                                    <% } %>
+                                </div>
+                            </div>
+
+                            <!-- ===== KOLOM 3: 8 BESAR (KIRI) ===== -->
+                            <div class="col col-8-left">
+                                <div class="col-label">8 BESAR</div>
+                                <div class="matches">
+                                    <% for (let i = 0; i < 2; i++) { %>
+                                        <div class="match">
+                                            <div class="team <%= bracket.rounds['4'][i].winner === bracket.rounds['4'][i].team1 ? 'winner' : '' %>">
+                                                <span class="flag"><%= getFlag(bracket.rounds['4'][i].team1) %></span>
+                                                <%= bracket.rounds['4'][i].team1 || '-' %>
+                                                <% if (bracket.rounds['4'][i].team1) { %>
+                                                    <span class="status-icon"><%= getStatusIcon(bracket.rounds['4'][i].team1) %></span>
+                                                <% } %>
+                                            </div>
+                                            <div class="team <%= bracket.rounds['4'][i].winner === bracket.rounds['4'][i].team2 ? 'winner' : '' %>">
+                                                <span class="flag"><%= getFlag(bracket.rounds['4'][i].team2) %></span>
+                                                <%= bracket.rounds['4'][i].team2 || '-' %>
+                                                <% if (bracket.rounds['4'][i].team2) { %>
+                                                    <span class="status-icon"><%= getStatusIcon(bracket.rounds['4'][i].team2) %></span>
+                                                <% } %>
+                                            </div>
+                                        </div>
+                                    <% } %>
+                                </div>
+                            </div>
+
+                            <!-- ===== KOLOM 4: SEMIFINAL (KIRI) ===== -->
+                            <div class="col col-semi-left">
+                                <div class="col-label">SEMIFINAL</div>
+                                <div class="matches">
+                                    <div class="match">
+                                        <div class="team <%= bracket.rounds['2'][0].winner === bracket.rounds['2'][0].team1 ? 'winner' : '' %>">
+                                            <span class="flag"><%= getFlag(bracket.rounds['2'][0].team1) %></span>
+                                            <%= bracket.rounds['2'][0].team1 || '-' %>
+                                            <% if (bracket.rounds['2'][0].team1) { %>
+                                                <span class="status-icon"><%= getStatusIcon(bracket.rounds['2'][0].team1) %></span>
+                                            <% } %>
+                                        </div>
+                                        <div class="team <%= bracket.rounds['2'][0].winner === bracket.rounds['2'][0].team2 ? 'winner' : '' %>">
+                                            <span class="flag"><%= getFlag(bracket.rounds['2'][0].team2) %></span>
+                                            <%= bracket.rounds['2'][0].team2 || '-' %>
+                                            <% if (bracket.rounds['2'][0].team2) { %>
+                                                <span class="status-icon"><%= getStatusIcon(bracket.rounds['2'][0].team2) %></span>
+                                            <% } %>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ===== TENGAH: FINAL ===== -->
+                            <div class="col col-final">
+                                <div class="final-box">
+                                    <div class="trophy">🏆</div>
+                                    <div class="final-label">FINAL</div>
+                                    <div class="match-final">
+                                        <div class="team">
+                                            <span class="flag"><%= getFlag(bracket.rounds['final'][0].team1) %></span>
+                                            <%= bracket.rounds['final'][0].team1 || '-' %>
+                                            <% if (bracket.rounds['final'][0].team1) { %>
+                                                <span class="status-icon"><%= getStatusIcon(bracket.rounds['final'][0].team1) %></span>
+                                            <% } %>
+                                        </div>
+                                        <div class="vs">vs</div>
+                                        <div class="team">
+                                            <span class="flag"><%= getFlag(bracket.rounds['final'][0].team2) %></span>
+                                            <%= bracket.rounds['final'][0].team2 || '-' %>
+                                            <% if (bracket.rounds['final'][0].team2) { %>
+                                                <span class="status-icon"><%= getStatusIcon(bracket.rounds['final'][0].team2) %></span>
+                                            <% } %>
+                                        </div>
+                                        <div class="winner-badge"><%= bracket.rounds['final'][0].winner ? '🏆' : '' %></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ===== KOLOM 5: SEMIFINAL (KANAN) ===== -->
+                            <div class="col col-semi-right">
+                                <div class="col-label">SEMIFINAL</div>
+                                <div class="matches">
+                                    <div class="match">
+                                        <div class="team <%= bracket.rounds['2'][1].winner === bracket.rounds['2'][1].team1 ? 'winner' : '' %>">
+                                            <span class="flag"><%= getFlag(bracket.rounds['2'][1].team1) %></span>
+                                            <%= bracket.rounds['2'][1].team1 || '-' %>
+                                            <% if (bracket.rounds['2'][1].team1) { %>
+                                                <span class="status-icon"><%= getStatusIcon(bracket.rounds['2'][1].team1) %></span>
+                                            <% } %>
+                                        </div>
+                                        <div class="team <%= bracket.rounds['2'][1].winner === bracket.rounds['2'][1].team2 ? 'winner' : '' %>">
+                                            <span class="flag"><%= getFlag(bracket.rounds['2'][1].team2) %></span>
+                                            <%= bracket.rounds['2'][1].team2 || '-' %>
+                                            <% if (bracket.rounds['2'][1].team2) { %>
+                                                <span class="status-icon"><%= getStatusIcon(bracket.rounds['2'][1].team2) %></span>
+                                            <% } %>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ===== KOLOM 6: 8 BESAR (KANAN) ===== -->
+                            <div class="col col-8-right">
+                                <div class="col-label">8 BESAR</div>
+                                <div class="matches">
+                                    <% for (let i = 2; i < 4; i++) { %>
+                                        <div class="match">
+                                            <div class="team <%= bracket.rounds['4'][i].winner === bracket.rounds['4'][i].team1 ? 'winner' : '' %>">
+                                                <span class="flag"><%= getFlag(bracket.rounds['4'][i].team1) %></span>
+                                                <%= bracket.rounds['4'][i].team1 || '-' %>
+                                                <% if (bracket.rounds['4'][i].team1) { %>
+                                                    <span class="status-icon"><%= getStatusIcon(bracket.rounds['4'][i].team1) %></span>
+                                                <% } %>
+                                            </div>
+                                            <div class="team <%= bracket.rounds['4'][i].winner === bracket.rounds['4'][i].team2 ? 'winner' : '' %>">
+                                                <span class="flag"><%= getFlag(bracket.rounds['4'][i].team2) %></span>
+                                                <%= bracket.rounds['4'][i].team2 || '-' %>
+                                                <% if (bracket.rounds['4'][i].team2) { %>
+                                                    <span class="status-icon"><%= getStatusIcon(bracket.rounds['4'][i].team2) %></span>
+                                                <% } %>
+                                            </div>
+                                        </div>
+                                    <% } %>
+                                </div>
+                            </div>
+
+                            <!-- ===== KOLOM 7: 16 BESAR (KANAN) ===== -->
+                            <div class="col col-16-right">
+                                <div class="col-label">16 BESAR</div>
+                                <div class="matches">
+                                    <% for (let i = 4; i < 8; i++) { %>
+                                        <div class="match">
+                                            <div class="team <%= bracket.rounds['8'][i].winner === bracket.rounds['8'][i].team1 ? 'winner' : '' %>">
+                                                <span class="flag"><%= getFlag(bracket.rounds['8'][i].team1) %></span>
+                                                <%= bracket.rounds['8'][i].team1 || '-' %>
+                                                <% if (bracket.rounds['8'][i].team1) { %>
+                                                    <span class="status-icon"><%= getStatusIcon(bracket.rounds['8'][i].team1) %></span>
+                                                <% } %>
+                                            </div>
+                                            <div class="team <%= bracket.rounds['8'][i].winner === bracket.rounds['8'][i].team2 ? 'winner' : '' %>">
+                                                <span class="flag"><%= getFlag(bracket.rounds['8'][i].team2) %></span>
+                                                <%= bracket.rounds['8'][i].team2 || '-' %>
+                                                <% if (bracket.rounds['8'][i].team2) { %>
+                                                    <span class="status-icon"><%= getStatusIcon(bracket.rounds['8'][i].team2) %></span>
+                                                <% } %>
+                                            </div>
+                                        </div>
+                                    <% } %>
+                                </div>
+                            </div>
+
+                            <!-- ===== KOLOM 8: 32 BESAR (KANAN) ===== -->
+                            <div class="col col-32-right">
+                                <div class="col-label">32 BESAR<br><small>KANAN ➡</small></div>
+                                <div class="matches">
+                                    <% for (let i = 8; i < 16; i++) { %>
+                                        <div class="match">
+                                            <div class="team">
+                                                <span class="flag"><%= getFlag(bracket.rounds['16'][i].team1) %></span>
+                                                <%= bracket.rounds['16'][i].team1 %>
+                                                <span class="status-icon"><%= getStatusIcon(bracket.rounds['16'][i].team1) %></span>
+                                            </div>
+                                            <div class="team">
+                                                <span class="flag"><%= getFlag(bracket.rounds['16'][i].team2) %></span>
+                                                <%= bracket.rounds['16'][i].team2 %>
+                                                <span class="status-icon"><%= getStatusIcon(bracket.rounds['16'][i].team2) %></span>
+                                            </div>
+                                        </div>
+                                    <% } %>
+                                </div>
+                            </div>
+                        </div>
+                    <% } else { %>
+                        <p style="text-align:center; color:rgba(255,255,255,0.4); padding:20px;">
+                            ⚠️ Data bracket belum tersedia. Silakan gacha terlebih dahulu.
+                        </p>
+                    <% } %>
+                </div>
+            </div>
+
+            <% if (isAlfin) { %>
+                <a href="/dashboard" class="btn-dashboard">📊 Buka Dashboard Admin</a>
+            <% } %>
+
+            <a href="/logout" class="btn-logout">🚪 Logout</a>
+        </div>
+    </div>
+
+    <div id="userData" data-user="<%= user %>" data-data='<%= JSON.stringify(dataUser) %>' style="display:none;"></div>
+    <script src="/js/script.js"></script>
+</body>
+</html>

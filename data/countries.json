@@ -1,0 +1,38 @@
+    {
+    "unggulan": [
+        { "id": 1, "name": "Argentina", "code": "ar", "bracket": "R" },
+        { "id": 2, "name": "Prancis", "code": "fr", "bracket": "L" },
+        { "id": 3, "name": "Jerman", "code": "de", "bracket": "L" },
+        { "id": 4, "name": "Portugal", "code": "pt", "bracket": "L" },
+        { "id": 5, "name": "Brasil", "code": "br", "bracket": "R" },
+        { "id": 6, "name": "Belanda", "code": "nl", "bracket": "L" },
+        { "id": 7, "name": "Spanyol", "code": "es", "bracket": "L" },
+        { "id": 8, "name": "Inggris", "code": "gb-eng", "bracket": "R" },
+        { "id": 9, "name": "Kolombia", "code": "co", "bracket": "R" },
+        { "id": 10, "name": "Meksiko", "code": "mx", "bracket": "R" },
+        { "id": 11, "name": "Swiss", "code": "ch", "bracket": "R" },
+        { "id": 12, "name": "USA", "code": "us", "bracket": "L" },
+        { "id": 13, "name": "Belgia", "code": "be", "bracket": "L" },
+        { "id": 14, "name": "Maroko", "code": "ma", "bracket": "L" },
+        { "id": 15, "name": "Norwegia", "code": "no", "bracket": "R" },
+        { "id": 16, "name": "Jepang", "code": "jp", "bracket": "R" }
+    ],
+    "underdog": [
+        { "id": 1, "name": "Afrika Selatan", "code": "za", "bracket": "L" },
+        { "id": 2, "name": "Kanada", "code": "ca", "bracket": "L" },
+        { "id": 3, "name": "Australia", "code": "au", "bracket": "R" },
+        { "id": 4, "name": "Pantai Gading", "code": "ci", "bracket": "R" },
+        { "id": 5, "name": "Mesir", "code": "eg", "bracket": "R" },
+        { "id": 6, "name": "Tanjung Verde", "code": "cv", "bracket": "R" },
+        { "id": 7, "name": "Paraguay", "code": "py", "bracket": "L" },
+        { "id": 8, "name": "Ghana", "code": "gh", "bracket": "R" },
+        { "id": 9, "name": "Bosnia", "code": "ba", "bracket": "L" },
+        { "id": 10, "name": "Swedia", "code": "se", "bracket": "L" },
+        { "id": 11, "name": "Senegal", "code": "sn", "bracket": "L" },
+        { "id": 12, "name": "Ekuador", "code": "ec", "bracket": "R" },
+        { "id": 13, "name": "Kroasia", "code": "hr", "bracket": "L" },
+        { "id": 14, "name": "Austria", "code": "at", "bracket": "L" },
+        { "id": 15, "name": "Aljazair", "code": "dz", "bracket": "R" },
+        { "id": 16, "name": "DR Kongo", "code": "cd", "bracket": "R" }
+    ]
+    }
